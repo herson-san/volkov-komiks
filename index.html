@@ -23,4 +23,26 @@ footer{color:#9c978a;font-size:13px;padding:20px 0 30px;border-top:1px solid #33
 </style></head><body><img src="https://hits.sh/herson-san.github.io/volkov-komiks/v1/index.svg" alt="" width="1" height="1" style="position:absolute;opacity:0"><div class="w"><header><img class="k" src="img/oblozhka.jpg" alt="обложка"><h1>Мелкий шрифт коммерции</h1><div class="pod">Комикс Максима Волкова: где в коммерческой недвижимости теряются деньги. Каждая глава — 1 минута с телефона.</div></header><div class="tom">Том 1</div><a class="gl" href="t1-g1.html"><div class="n">1</div><div><b>Хоть самолёт ставь</b><span>Высота потолков</span></div></a><a class="gl" href="t1-g2.html"><div class="n">2</div><div><b>Чайник же работает</b><span>Выделенная мощность</span></div></a><a class="gl" href="t1-g3.html"><div class="n">3</div><div><b>Мы же партнёры</b><span>Индексация «по соглашению сторон»</span></div></a><a class="gl" href="t1-g4.html"><div class="n">4</div><div><b>Мы дешевле!</b><span>НДС в ставке и цене</span></div></a><a class="gl" href="t1-g5.html"><div class="n">5</div><div><b>18% годовых</b><span>Доходность готового арендного бизнеса</span></div></a><div class="tom">Том 2</div><a class="gl" href="t2-g1.html"><div class="n">1</div><div><b>На честном слове</b><span>Обеспечительный платёж</span></div></a><a class="gl" href="t2-g2.html"><div class="n">2</div><div><b>Полгода отдыха</b><span>Арендные каникулы</span></div></a><a class="gl" href="t2-g3.html"><div class="n">3</div><div><b>Комитет не согласовал</b><span>Договор с федеральной сетью</span></div></a><a class="gl" href="t2-g4.html"><div class="n">4</div><div><b>Выписка на вчера</b><span>Проверка перед сделкой</span></div></a><a class="gl" href="t2-g5.html"><div class="n">5</div><div><b>Продают все</b><span>Эксклюзив</span></div></a><div class="cta">Новые главы появляются здесь же — сохраните ссылку.<br>Курс для брокеров: <a href="https://t.me/volkov_kurs_kn_bot">@volkov_kurs_kn_bot</a> · канал: <a href="https://t.me/volchiy_raschet">«Волчий расчёт»</a></div>
 <footer>Максим Волков — цифровой брокер, вымышленный персонаж: материалы готовит команда, сделки ведут живые брокеры.
 Не является юридической консультацией.<br>© Херсонец А. И. · <a href="https://t.me/volchiy_raschet">канал «Волчий расчёт»</a></footer>
-</div></body></html>
+</div><details class="kurs-profile" style="max-width:740px;margin:18px auto;padding:16px;border:1px solid #999;border-radius:10px">
+<summary style="cursor:pointer;font-weight:bold">Подобрать помощь по моей задаче</summary>
+<form style="display:grid;gap:12px;padding-top:12px">
+<label>Ваша роль <select name="role" required><option value="">Выберите роль</option><option value="broker">Брокер</option><option value="manager">Руководитель</option><option value="other">Другая роль</option></select></label>
+<label>Какую задачу хотите решить? <select name="task" required><option value="">Выберите задачу</option><option value="clients">Найти клиента</option><option value="object">Сдать или продать объект</option><option value="talks">Провести переговоры</option><option value="team">Обучить команду</option><option value="other">Другая задача</option></select></label>
+<output aria-live="polite"></output>
+<p>Подтвердите ответы в боте. Он сохранит ваш Telegram ID и ник, если он задан. Согласие на дальнейшие предложения бот спросит отдельно. Анкету можно пропустить.</p>
+<button type="submit">Подтвердить в Telegram</button></form></details>
+<script>
+(() => {
+  const panel = document.currentScript.previousElementSibling;
+  const form = panel.querySelector('form');
+  const offers = {broker:'Для брокера — разбор объекта.', manager:'Для руководителя — обучение команды.'};
+  form.elements.role.addEventListener('change', () => {
+    form.querySelector('output').textContent = offers[form.elements.role.value] || '';
+  });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    location.href = 'https://t.me/volkov_kurs_kn_bot?start=profile_' + form.elements.role.value + '_' + form.elements.task.value;
+  });
+})();
+</script>
+</body></html>

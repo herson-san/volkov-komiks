@@ -23,4 +23,26 @@ footer{color:#9c978a;font-size:13px;padding:20px 0 30px;border-top:1px solid #33
 </style></head><body><img src="https://hits.sh/herson-san.github.io/volkov-komiks/v1/t2-g1.svg" alt="" width="1" height="1" style="position:absolute;opacity:0"><div class="w"><header><a href="index.html">← Все главы</a><div class="pod">Том 2 · глава 1 из 5</div></header><img class="k" src="img/t2-g1.jpg" alt="На честном слове"><div class="nav"><a class="dal" href="t2-g2.html">Глава 2 →</a></div>
 <footer>Максим Волков — цифровой брокер, вымышленный персонаж: материалы готовит команда, сделки ведут живые брокеры.
 Не является юридической консультацией.<br>© Херсонец А. И. · <a href="https://t.me/volchiy_raschet">канал «Волчий расчёт»</a></footer>
-</div></body></html>
+</div><details class="kurs-profile" style="max-width:740px;margin:18px auto;padding:16px;border:1px solid #999;border-radius:10px">
+<summary style="cursor:pointer;font-weight:bold">Подобрать помощь по моей задаче</summary>
+<form style="display:grid;gap:12px;padding-top:12px">
+<label>Ваша роль <select name="role" required><option value="">Выберите роль</option><option value="broker">Брокер</option><option value="manager">Руководитель</option><option value="other">Другая роль</option></select></label>
+<label>Какую задачу хотите решить? <select name="task" required><option value="">Выберите задачу</option><option value="clients">Найти клиента</option><option value="object">Сдать или продать объект</option><option value="talks">Провести переговоры</option><option value="team">Обучить команду</option><option value="other">Другая задача</option></select></label>
+<output aria-live="polite"></output>
+<p>Подтвердите ответы в боте. Он сохранит ваш Telegram ID и ник, если он задан. Согласие на дальнейшие предложения бот спросит отдельно. Анкету можно пропустить.</p>
+<button type="submit">Подтвердить в Telegram</button></form></details>
+<script>
+(() => {
+  const panel = document.currentScript.previousElementSibling;
+  const form = panel.querySelector('form');
+  const offers = {broker:'Для брокера — разбор объекта.', manager:'Для руководителя — обучение команды.'};
+  form.elements.role.addEventListener('change', () => {
+    form.querySelector('output').textContent = offers[form.elements.role.value] || '';
+  });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    location.href = 'https://t.me/volkov_kurs_kn_bot?start=profile_' + form.elements.role.value + '_' + form.elements.task.value;
+  });
+})();
+</script>
+</body></html>
