@@ -24,7 +24,7 @@ footer{color:#9c978a;font-size:13px;padding:20px 0 30px;border-top:1px solid #33
 <script>function golos(b,id){if(b.classList.contains('v'))return;b.classList.add('v');b.textContent='✔ '+b.textContent;
 
 new Image().src='https://hits.sh/herson-san.github.io/volkov-komiks/v1/opros-'+id+'.svg';}</script><div class="cta"><b>Хотите разобрать это на практике?</b><br>11 дней по 5 минут, вопросы и сертификат — <a href="https://t.me/volkov_kurs_kn_bot">курс Волкова в Telegram</a>. Разборы сделок — <a href="https://t.me/volchiy_raschet">канал «Волчий расчёт»</a>.</div>
-<footer>Максим Волков — цифровой брокер, вымышленный персонаж: материалы готовит команда, сделки ведут живые брокеры.
+<button type="button" data-volkov-thanks style="margin:8px 0;padding:8px 13px;border:1px solid #c8a83d;border-radius:8px;cursor:pointer">Поблагодарить разработчика</button><footer>Максим Волков — цифровой брокер, вымышленный персонаж: материалы готовит команда, сделки ведут живые брокеры.
 Не является юридической консультацией.<br>© Херсонец А. И. · <a href="https://t.me/volchiy_raschet">канал «Волчий расчёт»</a></footer>
 </div><details class="kurs-profile" style="max-width:740px;margin:18px auto;padding:16px;border:1px solid #999;border-radius:10px">
 <summary style="cursor:pointer;font-weight:bold">Подобрать помощь по моей задаче</summary>
@@ -45,6 +45,32 @@ new Image().src='https://hits.sh/herson-san.github.io/volkov-komiks/v1/opros-'+i
   form.addEventListener('submit', event => {
     event.preventDefault();
     location.href = 'https://t.me/volkov_kurs_kn_bot?start=profile_' + form.elements.role.value + '_' + form.elements.task.value;
+  });
+})();
+</script>
+<dialog id="volkov-thanks" style="box-sizing:border-box;width:min(92vw,420px);border:0;border-radius:16px;padding:24px;color:#202027;background:#fff;font:16px/1.45 system-ui">
+<h2 style="margin:0">Благодарность разработчику</h2>
+<p>Курс бесплатный. Сумму выбираете сами.</p>
+<p>Ориентиры: основной блок — 300 ₽, продвинутый — 500 ₽, оба вместе — 600 ₽.</p>
+<p>Херсонец Иван Иванович · Т-Банк<br>По номеру телефона: +7 993 726-29-62</p>
+<a style="display:inline-block;background:#ffd23f;color:#15151a;padding:10px 16px;border-radius:8px" target="_blank" rel="noopener noreferrer" href="https://www.tbank-online.com/rm/r_vMXWixFOuY.sYqHQMxpTj/P3tnI42429">Открыть перевод в Т-Банке</a>
+<details style="margin:12px 0"><summary>Показать QR-код</summary><img width="190" height="190" alt="QR-код для перевода Ивану Херсонцу" src="data:image/png;base64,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"></details>
+<form method="dialog"><button value="marked">Я уже поблагодарил</button> <button value="close">Вернуться к курсу</button></form></dialog>
+<script>
+(() => {
+  const box=document.getElementById('volkov-thanks');
+  const key='volkov-thanks-marked-v1';
+  let marked=false;
+  try {marked=localStorage.getItem(key)==='yes'} catch {}
+  function refresh(){document.querySelectorAll('[data-volkov-thanks]').forEach(x=>{x.hidden=marked})}
+  refresh();
+  window.addEventListener('pageshow',()=>{try{marked=localStorage.getItem(key)==='yes'}catch{}refresh()});
+  document.addEventListener('volkov-course-screen',refresh);
+  document.addEventListener('click',event=>{
+    if(event.target.closest('[data-volkov-thanks]') && !marked){box.returnValue='';box.showModal()}
+  });
+  box.addEventListener('close',()=>{
+    if(box.returnValue==='marked'){marked=true;try{localStorage.setItem(key,'yes')}catch{}refresh()}
   });
 })();
 </script>
